@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student CRUD with ML Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Student CRUD with ML Prediction</h1>
+
+    <a class="btn-add" href="/add">➕ Add Student</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Marks</th>
+                <th>Prediction</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.marks }}</td>
+                <td>{{ student.prediction }}</td>
+                <td>
+                    <a class="edit-btn" href="/edit/{{ student.id }}">Edit</a>
+                    <a class="delete-btn" href="/delete/{{ student.id }}"
+                       onclick="return confirm('Delete this student?')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
